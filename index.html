@@ -108,6 +108,95 @@ footer { background: rgba(120, 158, 108, 0.8); text-align: center; padding: 25px
     0% { transform: translate(0,0) scale(1); opacity:1; }
     100% { transform: translate(var(--x), var(--y)) scale(0); opacity:0; }
 }
+/* ================= RESPONSIVE SCREEN ADJUST ================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .hero-title { font-size: 48px; }
+  .love-emoji { font-size: 90px; }
+  .box h2 { font-size: 42px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  header{
+    height:auto;
+    padding:60px 20px;
+  }
+
+  .hero-title{
+    font-size:36px;
+  }
+
+  .hero-sub{
+    font-size:18px;
+  }
+
+  .hero-line{
+    font-size:18px;
+  }
+
+  .love-emoji{
+    font-size:70px;
+  }
+
+  .box h2{
+    font-size:32px;
+  }
+
+  .box p{
+    font-size:16px;
+  }
+
+  .gallery{
+    grid-template-columns:1fr;
+  }
+
+  .gallery img{
+    height:auto;
+  }
+
+  .pass-box{
+    width:90%;
+    padding:30px;
+  }
+
+  #countdown{
+    font-size:22px;
+  }
+
+}
+
+/* Small phones */
+@media (max-width:480px){
+
+  .hero-title{
+    font-size:30px;
+  }
+
+  .hero-sub{
+    font-size:16px;
+  }
+
+  .hero-line{
+    font-size:16px;
+  }
+
+  .love-emoji{
+    font-size:55px;
+  }
+
+  .hero-btn{
+    padding:10px 22px;
+    font-size:14px;
+  }
+
+  .box{
+    padding:20px;
+  }
+
+}
 </style>
 </head>
 
@@ -235,7 +324,8 @@ function checkPassword(){
     if(input===correctPassword){
         localStorage.setItem("passwordUnlocked", "true");
         document.getElementById("passwordScreen").style.display="none";
-        startStarsBlast(); // Stars blast after password
+          startStarsBlast();
+    launchFireworks();
     } else {
         attempts++;
         localStorage.setItem("attempts", attempts);
@@ -276,6 +366,31 @@ function startStarsBlast(){
     }
     setTimeout(()=>{ starContainer.innerHTML=""; }, 7000);
 }
+// 🎆 Fireworks blast
+function launchFireworks() {
+    const duration = 5000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+}
 
 // ================= INITIAL CONFETTI =================
 window.onload = function(){
@@ -290,6 +405,5 @@ window.onload = function(){
 
 <!-- ================= CONFETTI LIBRARY ================= -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
 </body>
 </html>
